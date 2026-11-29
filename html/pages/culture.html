@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dtech IT - Company Culture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/service.css" />
+  <style>
+    .culture-hero {
+      background-color: #07060B;
+      padding: 80px 0;
+      border-bottom: 1px solid #2a2c32;
+    }
+
+    .culture-hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .culture-hero-text {
+      flex: 1;
+    }
+
+    .culture-hero-text h1 {
+      font-size: 42px;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .culture-hero-text p {
+      color: #92949B;
+      font-size: 16px;
+      max-width: 460px;
+    }
+
+    .culture-hero-img {
+      flex: 1.1;
+    }
+
+    .culture-hero-img img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: none;
+    }
+
+    .beliefs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1.2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .beliefs-intro h2 {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .beliefs-intro p {
+      color: #92949B;
+      font-size: 15px;
+    }
+
+    .belief-card {
+      background-color: #191B20;
+      border: 1px solid #2a2c32;
+      border-radius: 8px;
+      padding: 28px 24px;
+    }
+
+    .belief-card h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+      color: #F5F5F5;
+    }
+
+    .belief-card p {
+      color: #92949B;
+      font-size: 14px;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .cta-left {
+      flex: 1.2;
+    }
+
+    .mini-avatars {
+      display: flex;
+      margin-bottom: 18px;
+    }
+
+    .mini-avatars img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #E32636;
+      margin-right: -10px;
+    }
+
+    .cta-left h2 {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .cta-left p {
+      color: #92949B;
+      font-size: 15px;
+      max-width: 480px;
+    }
+
+    .cta-card {
+      flex: 0.9;
+      background-color: #090A0D;
+      border: 1px solid #2a2c32;
+      border-radius: 8px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .cta-card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .cta-card p {
+      color: #92949B;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .cta-card .main-btn {
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .culture-hero-row,
+      .cta-row {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .culture-hero-text p,
+      .cta-left p {
+        margin: 0 auto;
+      }
+
+      .mini-avatars {
+        justify-content: center;
+      }
+
+      .beliefs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="nav-logo">dtech <span>IT</span></a>
+      <ul class="nav-links">
+        <li><a href="../../index.html#about">About</a></li>
+        <li><a href="../../index.html#services">Services</a></li>
+        <li><a href="../../index.html#technologies">Technologies</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="../../index.html" class="btn-back">Back to Home</a>
+        <a href="booking.html" class="btn-book">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="culture-hero">
+    <div class="container">
+      <div class="culture-hero-row">
+        <div class="culture-hero-text">
+          <p class="sub-label">COMPANY CULTURE</p>
+          <h1>Built on culture,<br />Driven by <span>talent.</span></h1>
+          <p>
+            At dtech IT, how we work is just as important as what we build. We focus on trust, 
+            clean engineering, and giving our people room to grow.
+          </p>
+        </div>
+        <div class="culture-hero-img">
+          <img src="../../assets/images/groupemp.jpg" alt="dtech IT Team" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="beliefs-grid">
+        <div class="beliefs-intro">
+          <h2>What we <span>believe in.</span></h2>
+          <p>
+            These core values shape our daily decisions, guide our projects, and connect our teams 
+            across every department.
+          </p>
+        </div>
+
+        <div class="belief-card">
+          <h3>Remote work is not just how we work—it's why we thrive.</h3>
+          <p>
+            Our remote-first setup brings together talented developers and designers regardless of 
+            location. We collaborate cleanly across cities and give everyone equal access to real, 
+            high-impact tech projects.
+          </p>
+        </div>
+
+        <div class="belief-card">
+          <h3>To reach further, we set no limits.</h3>
+          <p>
+            You are trusted to take ownership of your code, push boundaries, and learn new stacks. 
+            With direct feedback from senior engineers and zero micromanagement, you have the space 
+            to do your best work.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-bg">
+    <div class="container">
+      <div class="cta-row">
+        <div class="cta-left">
+          <div class="mini-avatars">
+            <img src="../../assets/images/emp1.jpg" alt="Team Member 1" />
+            <img src="../../assets/images/emp2.jpg" alt="Team Member 2" />
+            <img src="../../assets/images/emp3.jpg" alt="Team Member 3" />
+          </div>
+          <h2>It all comes together in <span>what we do</span></h2>
+          <p>
+            Our beliefs are our compass and our values are our action plan. Together, they create 
+            a workplace where developers are supported, challenged, and inspired to build great software.
+          </p>
+        </div>
+
+        <div class="cta-card">
+          <h3>See yourself <span>here?</span></h3>
+          <p>If this feels like a fit, don't wait. Explore our open roles and find your next opportunity today.</p>
+          <a href="jobs.html" class="main-btn">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 dtech IT. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

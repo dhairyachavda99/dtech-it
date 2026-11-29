@@ -24,15 +24,14 @@
           <a href="html/login.html" class="btn-login">Log In</a>
           <a href="html/login.html" class="btn-signup">Sign Up</a>
         </li>
-        <li class="dropdown" style="position: relative;">
-          <a href="javascript:void(0)" onclick="toggleCareers()">Careers </a>
-          <ul id="careersDropdown"style="display: none" class="dropdown-box">
-            <li><a href="html/pages/working.html">Working at Dtech</a></li>
-            <li><a href="html/pages/jobs.html">Job Opportunities</a></li>
-            <li><a href="html/pages/culture.html">Comapny Culture</a></li>
-
-          </ul>
-        </li>
+       <li class="dropdown" style="position: relative;">
+  <a href="javascript:void(0)" onclick="var m = document.getElementById('careersDropdown'); m.style.display = (m.style.display === 'block') ? 'none' : 'block';">Careers &#9662;</a>
+  <ul id="careersDropdown" style="display: none; position: absolute; top: 32px; left: 0; background: #191B20; border: 1px solid #2a2c32; border-radius: 6px; width: 190px; padding: 10px 14px; z-index: 1000;">
+    <li style="margin-bottom: 8px;"><a href="html/pages/working.html">Working at dtech</a></li>
+    <li style="margin-bottom: 8px;"><a href="html/pages/jobs.html">Job Opportunities</a></li>
+    <li><a href="html/pages/culture.html">Company Culture</a></li>
+  </ul>
+</li>
       </ul>
       <div class="nav-auth">
         <a href="html/login.html" class="btn-login">Log In</a>
@@ -129,14 +128,18 @@
           </a>
         </div>
         <div class="card reveal">
+          <a href="html/pages/ai.html">
           <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
           <h3>AI & Automation</h3>
           <p>Intelligent automation and AI-powered tools that streamline operations and unlock insights.</p>
+         </a>
         </div>
         <div class="card reveal">
+          <a href="html/pages/uiux.html">
           <div class="card-icon"><i class="fa-solid fa-palette"></i></div>
           <h3>UI/UX Design</h3>
           <p>User-centred design that balances aesthetics with intuitive, accessible experiences.</p>
+          </a>
         </div>
       </div>
     </div>
