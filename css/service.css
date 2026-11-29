@@ -523,3 +523,16 @@ span {
     grid-template-columns: 1fr;
   }
 }                 
+
+.btn-logout {
+  padding: 8px 16px;
+  border: 1px solid #E32636;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #E32636;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+}
+.btn-logout:hover { background: #E32636; color: #F5F5F5; }

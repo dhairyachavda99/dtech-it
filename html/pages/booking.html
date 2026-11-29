@@ -3,89 +3,205 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dtech IT - Book a Service</title>
+  <title>dtech IT — Book a Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/service.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/login.css" />
+  <style>
+    .auth-card { max-width: 520px; }
+
+    .booking-form .form-group { margin-bottom: 18px; }
+    .booking-form label { font-size: 0.83rem; color: #C0C0C0; font-weight: 500; display: block; margin-bottom: 7px; }
+
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      width: 100%;
+      background: #090A0D;
+      border: 1px solid #2a2c32;
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: #F5F5F5;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.3s ease;
+    }
+    .booking-form input::placeholder,
+    .booking-form textarea::placeholder { color: #92949B; }
+    .booking-form input:focus,
+    .booking-form select:focus,
+    .booking-form textarea:focus { outline: none; border-color: #E32636; }
+    .booking-form select option { background: #191B20; }
+    .booking-form textarea { resize: vertical; min-height: 90px; }
+
+    .booking-form .field-error {
+      font-size: 0.78rem;
+      color: #E32636;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
 
+  <div class="page-bg"></div>
+
+  <!-- NAV -->
   <nav class="navbar">
-    <div class="nav-container">
-      <a href="../../index.html" class="nav-logo">dtech <span>IT</span></a>
-      <ul class="nav-links">
-        <li><a href="../../index.html#about">About</a></li>
-        <li><a href="../../index.html#services">Services</a></li>
-        <li><a href="../../index.html#technologies">Technologies</a></li>
-      </ul>
-      <div class="nav-auth">
-        <a href="../../index.html" class="btn-back">Back to Home</a>
-        <a href="../login.html" class="btn-book">Log In</a>
-      </div>
-    </div>
+    <a href="../../index.html" class="nav-logo">dtech <span>IT</span></a>
+    <a href="../../index.html" class="nav-back">
+      <i class="fa-solid fa-arrow-left"></i> Back to Home
+    </a>
   </nav>
 
-  <section class="header-section">
-    <div class="container">
-      <p class="sub-label">BOOKING FORM</p>
-      <h1>Book a <span>Service</span></h1>
-      <p class="desc">
-        Fill out the details below to schedule a project or consultation with our team.
-      </p>
-    </div>
-  </section>
+  <!-- BOOKING WRAPPER -->
+  <div class="auth-wrapper">
+    <div class="auth-card">
 
-  <section class="section">
-    <div class="container">
-      <div class="form-box">
-        <form action="../../index.html" method="get">
-          
-          <div class="input-group">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" placeholder="Enter your full name" required />
-          </div>
-
-          <div class="input-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="Enter your email" required />
-          </div>
-
-          <div class="input-group">
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required />
-          </div>
-
-          <div class="input-group">
-            <label for="service">Select Service</label>
-            <select id="service" name="service" required>
-              <option value="">-- Choose a Service --</option>
-              <option value="web">Web Development</option>
-              <option value="mobile">Mobile Apps</option>
-              <option value="cloud">Cloud Solutions</option>
-              <option value="cyber">Cybersecurity</option>
-              <option value="ai">AI &amp; Automation</option>
-              <option value="uiux">UI/UX Design</option>
-            </select>
-          </div>
-
-          <div class="input-group">
-            <label for="date">Preferred Date</label>
-            <input type="date" id="date" name="date" required />
-          </div>
-
-          <div class="input-group">
-            <label for="details">Project Details</label>
-            <textarea id="details" name="details" rows="4" placeholder="Briefly describe what you need help with..." required></textarea>
-          </div>
-
-          <button type="submit" class="main-btn submit-btn">Submit Booking</button>
-        </form>
+      <div style="margin-bottom: 28px;">
+        <h2 style="font-size:1.5rem; margin-bottom:6px; color:#F5F5F5;">Book a <span class="accent">Service</span></h2>
+        <p style="font-size:0.88rem; color:#92949B;">Fill out the details below to schedule a consultation with our team.</p>
       </div>
-    </div>
-  </section>
 
-  <footer class="footer">
-    <p>&copy; 2025 dtech IT. All rights reserved.</p>
+      <form id="bookingForm" class="booking-form" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="b-name">Full Name</label>
+            <input type="text" id="b-name" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label for="b-email">Email Address</label>
+            <input type="email" id="b-email" placeholder="your@email.com" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="b-phone">Phone Number</label>
+            <input type="tel" id="b-phone" placeholder="+1 (000) 000-0000" />
+          </div>
+          <div class="form-group">
+            <label for="b-date">Preferred Date</label>
+            <input type="date" id="b-date" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="b-service">Select Service</label>
+          <select id="b-service">
+            <option value="">-- Choose a Service --</option>
+            <option value="web">Web Development</option>
+            <option value="mobile">Mobile Apps</option>
+            <option value="cloud">Cloud Solutions</option>
+            <option value="cyber">Cybersecurity</option>
+            <option value="ai">AI &amp; Automation</option>
+            <option value="uiux">UI/UX Design</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="b-details">Project Details</label>
+          <textarea id="b-details" placeholder="Briefly describe what you need help with..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          Submit Booking <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    &copy; 2025 dtech IT. All rights reserved.
   </footer>
 
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/nav-auth.js"></script>
+  <script>
+    const form = document.getElementById('bookingForm');
+
+    function showErr(el, msg) {
+      el.style.borderColor = '#E32636';
+      let e = el.closest('.form-group').querySelector('.field-error');
+      if (!e) { e = document.createElement('span'); e.className = 'field-error'; el.closest('.form-group').appendChild(e); }
+      e.textContent = msg;
+    }
+    function clearErr(el) {
+      el.style.borderColor = '';
+      const e = el.closest('.form-group').querySelector('.field-error');
+      if (e) e.textContent = '';
+    }
+
+    form.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('input', () => clearErr(el));
+      el.addEventListener('change', () => clearErr(el));
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name    = document.getElementById('b-name');
+      const email   = document.getElementById('b-email');
+      const phone   = document.getElementById('b-phone');
+      const date    = document.getElementById('b-date');
+      const service = document.getElementById('b-service');
+      const details = document.getElementById('b-details');
+      let valid = true;
+
+      [name, email, phone, date, service, details].forEach(clearErr);
+
+      if (!name.value.trim()) { showErr(name, 'Full name is required.'); valid = false; }
+
+      if (!email.value.trim()) {
+        showErr(email, 'Email is required.'); valid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        showErr(email, 'Enter a valid email address.'); valid = false;
+      }
+
+      if (!phone.value.trim()) {
+        showErr(phone, 'Phone number is required.'); valid = false;
+      } else if (!/^\+?[\d\s\-().]{7,}$/.test(phone.value.trim())) {
+        showErr(phone, 'Enter a valid phone number.'); valid = false;
+      }
+
+      if (!date.value) {
+        showErr(date, 'Please select a preferred date.'); valid = false;
+      } else if (new Date(date.value) < new Date(new Date().toDateString())) {
+        showErr(date, 'Date cannot be in the past.'); valid = false;
+      }
+
+      if (!service.value) { showErr(service, 'Please select a service.'); valid = false; }
+
+      if (!details.value.trim()) {
+        showErr(details, 'Please provide project details.'); valid = false;
+      } else if (details.value.trim().length < 10) {
+        showErr(details, 'Details must be at least 10 characters.'); valid = false;
+      }
+
+      if (!valid) return;
+
+      const btn = form.querySelector('.btn-submit');
+      btn.innerHTML = 'Submitting… <i class="fa-solid fa-spinner fa-spin"></i>';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = 'Booking Confirmed! <i class="fa-solid fa-check"></i>';
+        btn.style.background = '#16a34a';
+        form.reset();
+        setTimeout(() => {
+          btn.innerHTML = 'Submit Booking <i class="fa-solid fa-arrow-right"></i>';
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 3000);
+      }, 1000);
+    });
+  </script>
 </body>
 </html>

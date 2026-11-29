@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Projects — dtech IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/projects.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">dtech <span>IT</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="../index.html#technologies">Technologies</a></li>
+        <li><a href="projects.html" class="active">Our Projects</a></li>
+        <li class="nav-links-auth">
+          <a href="login.html" class="btn-login">Log In</a>
+          <a href="login.html" class="btn-signup">Sign Up</a>
+        </li>
+      </ul>
+      <div class="nav-auth">
+        <a href="login.html" class="btn-login">Log In</a>
+        <a href="login.html" class="btn-signup">Sign Up</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-content reveal">
+      <span class="section-label">What We've Built</span>
+      <h1>Our <span class="accent">Projects</span></h1>
+      <p>A showcase of real-world solutions we've designed, developed, and delivered for clients across industries.</p>
+    </div>
+  </section>
+
+  <!-- FILTER -->
+  <section class="section projects-section">
+    <div class="container">
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="mobile">Mobile</button>
+        <button class="filter-btn" data-filter="cloud">Cloud</button>
+        <button class="filter-btn" data-filter="ai">AI</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+
+        <div class="project-card reveal" data-category="web">
+          <div class="project-img"><i class="fa-solid fa-globe"></i></div>
+          <div class="project-body">
+            <span class="project-tag">Web</span>
+            <h3>E-Commerce Platform</h3>
+            <p>A full-stack e-commerce solution with real-time inventory, payment integration, and admin dashboard.</p>
+            <div class="project-stack">
+              <span>React</span><span>Node.js</span><span>MongoDB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="mobile">
+          <div class="project-img"><i class="fa-solid fa-mobile-screen"></i></div>
+          <div class="project-body">
+            <span class="project-tag">Mobile</span>
+            <h3>Health Tracker App</h3>
+            <p>Cross-platform mobile app for tracking fitness goals, nutrition, and health metrics with AI insights.</p>
+            <div class="project-stack">
+              <span>React Native</span><span>Python</span><span>PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="cloud">
+          <div class="project-img"><i class="fa-solid fa-cloud"></i></div>
+          <div class="project-body">
+            <span class="project-tag">Cloud</span>
+            <h3>Cloud Migration Suite</h3>
+            <p>End-to-end migration of legacy infrastructure to AWS with zero downtime and cost optimisation.</p>
+            <div class="project-stack">
+              <span>AWS</span><span>Docker</span><span>Terraform</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="ai">
+          <div class="project-img"><i class="fa-solid fa-brain"></i></div>
+          <div class="project-body">
+            <span class="project-tag">AI</span>
+            <h3>Smart Analytics Dashboard</h3>
+            <p>AI-powered business intelligence dashboard with predictive analytics and automated reporting.</p>
+            <div class="project-stack">
+              <span>Python</span><span>React</span><span>PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="web">
+          <div class="project-img"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="project-body">
+            <span class="project-tag">Web</span>
+            <h3>Security Audit Portal</h3>
+            <p>Internal portal for managing cybersecurity audits, vulnerability reports, and remediation tracking.</p>
+            <div class="project-stack">
+              <span>Node.js</span><span>React</span><span>MongoDB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="mobile">
+          <div class="project-img"><i class="fa-solid fa-truck-fast"></i></div>
+          <div class="project-body">
+            <span class="project-tag">Mobile</span>
+            <h3>Logistics Tracker</h3>
+            <p>Real-time shipment tracking app with driver management, route optimisation, and client notifications.</p>
+            <div class="project-stack">
+              <span>React Native</span><span>Node.js</span><span>AWS</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo-text">dtech <span>IT</span></span>
+          <p>Think Digital. Build Beyond.</p>
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#services">Services</a></li>
+            <li><a href="../index.html#technologies">Technologies</a></li>
+            <li><a href="projects.html">Our Projects</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="../index.html#services">Web Development</a></li>
+            <li><a href="../index.html#services">Mobile Apps</a></li>
+            <li><a href="../index.html#services">Cloud Solutions</a></li>
+            <li><a href="../index.html#services">Cybersecurity</a></li>
+            <li><a href="../index.html#services">AI &amp; Automation</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><i class="fa-solid fa-envelope"></i> hello@dtechit.com</p>
+          <p><i class="fa-solid fa-phone"></i> +1 (000) 000-0000</p>
+          <p><i class="fa-solid fa-location-dot"></i> Tech District, Innovation City</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 dtech IT. All rights reserved.</p>
+        <p>Crafted with <span class="accent">precision</span> by dtech IT</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/projects.js"></script>
+</body>
+</html>

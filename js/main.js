@@ -1,103 +1,149 @@
 // ===== NAVBAR SCROLL =====
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 40);
+var navbar = document.getElementById('navbar');
+
+window.addEventListener('scroll', function () {
+  if (window.scrollY > 40) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
   highlightNav();
 });
 
 // ===== MOBILE NAV =====
-const navToggle = document.getElementById('navToggle');
-const navLinks  = document.getElementById('navLinks');
-navToggle.addEventListener('click', () => {
+var navToggle = document.getElementById('navToggle');
+var navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', function () {
   navToggle.classList.toggle('open');
   navLinks.classList.toggle('open');
 });
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
+
+var navLinkItems = navLinks.querySelectorAll('a');
+for (var i = 0; i < navLinkItems.length; i++) {
+  navLinkItems[i].addEventListener('click', function () {
     navToggle.classList.remove('open');
     navLinks.classList.remove('open');
   });
-});
+}
 
 // ===== ACTIVE NAV HIGHLIGHT =====
 function highlightNav() {
-  const sections = document.querySelectorAll('section[id]');
-  const scrollY  = window.scrollY + 100;
-  sections.forEach(sec => {
-    const link = navLinks.querySelector(`a[href="#${sec.id}"]`);
-    if (!link) return;
-    const top    = sec.offsetTop;
-    const bottom = top + sec.offsetHeight;
-    link.classList.toggle('active', scrollY >= top && scrollY < bottom);
-  });
+  var sections = document.querySelectorAll('section[id]');
+  var scrollY = window.scrollY + 100;
+
+  for (var i = 0; i < sections.length; i++) {
+    var sec = sections[i];
+    var link = navLinks.querySelector('a[href="#' + sec.id + '"]');
+    if (!link) continue;
+
+    var top = sec.offsetTop;
+    var bottom = top + sec.offsetHeight;
+
+    if (scrollY >= top && scrollY < bottom) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  }
 }
 
 // ===== SCROLL REVEAL =====
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
+var revealEls = document.querySelectorAll('.reveal');
+
+var revealObserver = new IntersectionObserver(function (entries) {
+  for (var i = 0; i < entries.length; i++) {
+    var entry = entries[i];
     if (entry.isIntersecting) {
-      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      entry.target.classList.add('visible');
       revealObserver.unobserve(entry.target);
     }
-  });
+  }
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+for (var i = 0; i < revealEls.length; i++) {
+  revealObserver.observe(revealEls[i]);
+}
 
 // ===== PARTICLE CANVAS =====
-const canvas  = document.getElementById('particleCanvas');
-const ctx     = canvas.getContext('2d');
-let particles = [];
-let W, H;
+var canvas = document.getElementById('particleCanvas');
+var ctx = canvas.getContext('2d');
+var particles = [];
+var W, H;
 
 function resize() {
-  W = canvas.width  = canvas.offsetWidth;
+  W = canvas.width = canvas.offsetWidth;
   H = canvas.height = canvas.offsetHeight;
 }
 window.addEventListener('resize', resize);
 resize();
 
-function randomBetween(a, b) { return a + Math.random() * (b - a); }
+function randomBetween(a, b) {
+  return a + Math.random() * (b - a);
+}
 
 function createParticle() {
   return {
-    x:     randomBetween(0, W),
-    y:     randomBetween(0, H),
-    size:  randomBetween(1, 2.5),
+    x: randomBetween(0, W),
+    y: randomBetween(0, H),
+    size: randomBetween(1, 2.5),
     speedX: randomBetween(-0.3, 0.3),
     speedY: randomBetween(-0.6, -0.15),
-    alpha:  randomBetween(0.2, 0.7),
-    decay:  randomBetween(0.002, 0.005),
+    alpha: randomBetween(0.2, 0.7),
+    decay: randomBetween(0.002, 0.005)
   };
 }
 
-for (let i = 0; i < 90; i++) particles.push(createParticle());
+for (var i = 0; i < 90; i++) {
+  particles.push(createParticle());
+}
 
 function animateParticles() {
   ctx.clearRect(0, 0, W, H);
-  particles.forEach((p, idx) => {
-    p.x     += p.speedX;
-    p.y     += p.speedY;
+
+  for (var i = 0; i < particles.length; i++) {
+    var p = particles[i];
+    p.x += p.speedX;
+    p.y += p.speedY;
     p.alpha -= p.decay;
-    if (p.alpha <= 0 || p.y < -10) particles[idx] = createParticle();
+
+    if (p.alpha <= 0 || p.y < -10) {
+      particles[i] = createParticle();
+    }
 
     ctx.save();
     ctx.globalAlpha = p.alpha;
-    ctx.fillStyle   = '#E32636';
+    ctx.fillStyle = '#E32636';
     ctx.beginPath();
     ctx.rect(p.x, p.y, p.size, p.size);
     ctx.fill();
     ctx.restore();
-  });
+  }
+
   requestAnimationFrame(animateParticles);
 }
 animateParticles();
 
-function toggleCareers() {
-  var menu= document.getElementByID("careersDropdown");
-  if (menu.style.display ==="block"){
-    menu.style.display="none";
-  }else{
-    menu.style.display="block";
+// ===== AUTH NAV STATE =====
+function updateAuthNav() {
+  var loggedIn = sessionStorage.getItem('dtechLoggedIn');
+  var navAuth = document.querySelector('.nav-auth');
+  var navLinksAuth = document.querySelector('.nav-links-auth');
+
+  if (loggedIn) {
+    if (navAuth) {
+      navAuth.innerHTML = '<button class="btn-logout" onclick="logout()">Log Out</button>';
+    }
+    if (navLinksAuth) {
+      navLinksAuth.innerHTML = '<button class="btn-logout" onclick="logout()">Log Out</button>';
+    }
   }
 }
+
+function logout() {
+  sessionStorage.removeItem('dtechLoggedIn');
+  window.location.href = '#hero';
+  location.reload();
+}
+
+updateAuthNav();
